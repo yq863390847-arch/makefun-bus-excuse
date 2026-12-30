@@ -11,4 +11,10 @@ def excuse() -> str:
 
 
 if __name__ == "__main__":
-    print(excuse())
+    text = excuse()
+    print(text)
+    try:
+        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+            f.write(text)
+    except OSError:
+        pass
